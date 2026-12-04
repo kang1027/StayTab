@@ -50,6 +50,10 @@ jobs:
           scripts/render_homebrew_cask.sh "$dmg" "$version" "$build"
 
       - name: Audit cask
+        env:
+          # Shared runner IPs exhaust the 60/hour anonymous API limit that
+          # `brew audit --online` uses.
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           tap_name="staytab/release-audit"
           tap_dir="$(brew --repository)/Library/Taps/staytab/homebrew-release-audit"
