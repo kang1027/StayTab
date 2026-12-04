@@ -3,6 +3,11 @@ name: Update Homebrew Cask
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable release tag, e.g. v0.2.1
+        required: true
 
 permissions:
   contents: write
@@ -23,9 +28,10 @@ jobs:
       - name: Download the stable DMG
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           mkdir -p dist
-          gh release download "${GITHUB_REF_NAME}" \
+          gh release download "${TAG}" \
             --repo "${GITHUB_REPOSITORY}" \
             --pattern 'StayTab-*.dmg' \
             --dir dist
@@ -33,10 +39,12 @@ jobs:
           test "$count" = 1 || { echo "Expected one StayTab DMG, found $count"; exit 1; }
 
       - name: Render checksummed cask
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           dmg=$(find dist -maxdepth 1 -name 'StayTab-*.dmg' -print -quit)
           filename=$(basename "$dmg")
-          version="${GITHUB_REF_NAME#v}"
+          version="${TAG#v}"
           build=$(printf '%s' "$filename" | sed -E 's/^StayTab-.*-([0-9]+)\.dmg$/\1/')
           test "$build" != "$filename" || { echo "Could not parse build from $filename"; exit 1; }
           scripts/render_homebrew_cask.sh "$dmg" "$version" "$build"
@@ -49,12 +57,16 @@ jobs:
           trap cleanup EXIT
           cleanup
           brew tap-new --no-git "$tap_name" >/dev/null
+          # Homebrew 7 refuses to load casks from a tap nobody has trusted.
+          brew trust --tap "$tap_name"
           mkdir -p "$tap_dir/Casks"
           cp Casks/staytab.rb "$tap_dir/Casks/staytab.rb"
           brew style --cask "$tap_name/staytab"
           brew audit --cask --online "$tap_name/staytab"
 
       - name: Commit cask update
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           if ! git status --porcelain -- Casks/staytab.rb | grep -q .; then
             echo "Cask is already current"
@@ -63,5 +75,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- Casks/staytab.rb
-          git commit -m "chore: Homebrew Cask를 ${GITHUB_REF_NAME}으로 갱신"
+          git commit -m "chore: Homebrew Cask를 ${TAG}으로 갱신"
           git push origin HEAD:main
