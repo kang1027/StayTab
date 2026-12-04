@@ -55,9 +55,9 @@
         "kind" : "neutral",
         "opacity" : 1
       },
-      "specular" : true,
+      "specular" : false,
       "translucency" : {
-        "enabled" : true,
+        "enabled" : false,
         "value" : 0.5
       }
     }
