@@ -1,8 +1,8 @@
 cask "staytab" do
-  version "0.2.0"
-  sha256 "e0709435367badfafe209929af4acd271df65674118cb84b1641f10e9c129604"
+  version "0.2.1"
+  sha256 "675df9c892e825e11fe1d4e110e6aab755598dd144d3ff1fea917fd8865da739"
 
-  url "https://github.com/kang1027/StayTab/releases/download/v#{version}/StayTab-#{version}-20261029170810.dmg"
+  url "https://github.com/kang1027/StayTab/releases/download/v#{version}/StayTab-#{version}-20261204121035.dmg"
   name "StayTab"
   desc "Persistent app roster and launcher for Command-Tab switching"
   homepage "https://github.com/kang1027/StayTab"
