@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rokartur/BetterShortcuts.git",
       "state" : {
-        "revision" : "ee013fdc72e621fcde41a062af5e56c283a693d3",
-        "version" : "0.3.8"
+        "revision" : "4e0b09f3568f50101a987ad2a048a133fe13d2a1",
+        "version" : "0.3.10"
       }
     },
     {
