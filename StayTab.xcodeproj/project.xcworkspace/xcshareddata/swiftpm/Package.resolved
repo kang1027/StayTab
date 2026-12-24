@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rokartur/BetterSettings.git",
       "state" : {
-        "revision" : "cfe039eaca3112b694b75f05010ebb2bdc971af5",
-        "version" : "0.2.10"
+        "revision" : "07fc11348488582d320291859a1fdcd0e01cef32",
+        "version" : "0.5.5"
       }
     },
     {
